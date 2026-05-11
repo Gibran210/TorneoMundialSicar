@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inscripción de Jugadores – FIFA World Cup 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:#001b6e;min-height:100vh;overflow-x:hidden;}
+
+/* ── CONFIG BANNER (visible si no se puso la URL) ── */
+.config-banner{position:fixed;top:0;left:0;right:0;z-index:100;background:linear-gradient(135deg,#b45309,#d97706);padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:#fff;}
+.config-banner a{color:#fef3c7;text-decoration:underline;}
+.config-banner.hidden{display:none;}
+
+.page{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;}
+.bg-gradient{position:fixed;inset:0;z-index:0;animation:bgShift 8s ease-in-out infinite alternate;}
+@keyframes bgShift{0%{background:linear-gradient(135deg,#001b6e 0%,#0038b8 50%,#002d8a 100%);}100%{background:linear-gradient(135deg,#002d8a 0%,#0050cc 40%,#004a90 80%,#006b3c 130%);}}
+.bg-grid{position:fixed;inset:0;z-index:0;opacity:.06;background-image:linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px);background-size:50px 50px;}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;animation:orbFloat ease-in-out infinite;}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-28px) scale(1.07);}}
+.fball{position:fixed;pointer-events:none;z-index:0;opacity:.16;animation:ballFloat linear infinite;}
+@keyframes ballFloat{0%{transform:translateY(110vh) rotate(0deg);}100%{transform:translateY(-15vh) rotate(720deg);}}
+
+.header{width:100%;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:15px 24px;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);}
+.logo{display:flex;align-items:center;gap:10px;}
+.logo-ball{width:34px;height:34px;background:linear-gradient(135deg,#00c853,#00a550);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;animation:spinBall 4s linear infinite;}
+@keyframes spinBall{to{transform:rotate(360deg);}}
+.logo-name{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:2px;}
+.logo-name span{color:#00e676;}
+.panel-btn{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:50px;padding:8px 16px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;backdrop-filter:blur(6px);}
+.panel-btn:hover{background:rgba(0,200,83,.22);border-color:#00c853;box-shadow:0 0 18px rgba(0,200,83,.3);}
+.btn-dot{width:7px;height:7px;border-radius:50%;background:#00e676;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:.6;}}
+.cnt-badge{background:#00c853;color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;font-family:'Rajdhani',sans-serif;}
+
+.flags-bar{width:100%;position:relative;z-index:2;background:rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;padding:8px 0;-webkit-mask:linear-gradient(to right,transparent,black 8%,black 92%,transparent);mask:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
+.flags-track{display:inline-flex;gap:16px;animation:flagScroll 30s linear infinite;white-space:nowrap;font-size:20px;}
+@keyframes flagScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.hero{position:relative;z-index:2;text-align:center;padding:32px 20px 22px;animation:heroIn .7s ease both;}
+@keyframes heroIn{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,83,.14);border:1px solid rgba(0,200,83,.38);border-radius:50px;padding:5px 16px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:#00e676;text-transform:uppercase;margin-bottom:12px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,9vw,82px);line-height:.88;color:#fff;letter-spacing:2px;text-shadow:0 0 40px rgba(0,150,255,.4);}
+.hero-title em{display:block;font-style:normal;background:linear-gradient(90deg,#00e676,#00b0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{margin-top:8px;font-size:12px;color:rgba(255,255,255,.55);letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+
+.card-wrap{position:relative;z-index:2;width:100%;max-width:520px;margin:0 16px;animation:cardIn .7s .15s ease both;}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.card-glow{position:absolute;inset:-2px;border-radius:26px;background:linear-gradient(var(--angle,0deg),#0057e7,#00c853,#00b0ff,#0057e7);background-size:300% 300%;animation:rotateBorder 4s linear infinite,glowPulse 3s ease-in-out infinite alternate;z-index:0;}
+@keyframes rotateBorder{to{--angle:360deg;}}
+@keyframes glowPulse{0%{opacity:.7;filter:blur(4px);}100%{opacity:1;filter:blur(7px);}}
+.card{position:relative;z-index:1;background:rgba(255,255,255,.97);border-radius:24px;overflow:visible;}
+.corner{position:absolute;width:44px;height:44px;z-index:3;pointer-events:none;}
+.corner.tl{top:-4px;left:-4px;} .corner.tr{top:-4px;right:-4px;transform:scaleX(-1);}
+.corner.bl{bottom:-4px;left:-4px;transform:scaleY(-1);} .corner.br{bottom:-4px;right:-4px;transform:scale(-1);}
+.corner svg{width:44px;height:44px;}
+.card-accent{height:5px;background:linear-gradient(90deg,#0057e7,#00c853,#00b0ff,#0057e7);background-size:200% 100%;animation:accentFlow 3s linear infinite;border-radius:24px 24px 0 0;}
+@keyframes accentFlow{0%{background-position:0% 0%;}100%{background-position:200% 0%;}}
+.streak{position:absolute;width:3px;border-radius:3px;background:linear-gradient(to bottom,transparent,#00c853,transparent);animation:streakFlow 2.5s ease-in-out infinite;}
+.streak.left{left:-3px;top:20%;height:60%;} .streak.right{right:-3px;top:10%;height:80%;animation-delay:-1.2s;}
+@keyframes streakFlow{0%,100%{opacity:.3;transform:translateY(-10px);}50%{opacity:.8;transform:translateY(10px);}}
+.card-inner{padding:26px 26px 30px;}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid #eef2ff;}
+.step-ring{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0057e7,#003fa5);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,87,231,.4);}
+.card-head-label{font-size:11px;font-weight:700;letter-spacing:2px;color:#7b9cda;text-transform:uppercase;}
+.card-head-title{font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:700;color:#001b6e;letter-spacing:.5px;}
+
+/* INPUTS */
+.f-group{margin-bottom:20px;position:relative;}
+.f-field{position:relative;display:flex;align-items:center;background:#f4f7ff;border-radius:14px;border:2px solid #c8d8f8;transition:all .25s;overflow:hidden;}
+.f-field:focus-within{border-color:#0057e7;background:#eaf0ff;box-shadow:0 0 0 4px rgba(0,87,231,.12),0 4px 20px rgba(0,87,231,.1);}
+.f-field.err-state{border-color:#e53935;background:#fff8f8;box-shadow:0 0 0 4px rgba(229,57,53,.1);}
+.f-icon{width:44px;height:52px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-right:1.5px solid rgba(0,87,231,.12);background:#e8f0fe;transition:background .25s;}
+.f-field:focus-within .f-icon{background:#dbeafe;}
+.f-field.err-state .f-icon{background:#fee2e2;}
+.f-icon svg{width:18px;height:18px;stroke:#7b9cda;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s;}
+.f-field:focus-within .f-icon svg{stroke:#0057e7;}
+.f-field.err-state .f-icon svg{stroke:#e53935;}
+.f-label-wrap{flex:1;position:relative;height:52px;background:#f4f7ff;}
+.f-field:focus-within .f-label-wrap{background:#eaf0ff;}
+.f-field.err-state .f-label-wrap{background:#fff8f8;}
+.f-label{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;color:#7b9cda;transition:all .22s;pointer-events:none;letter-spacing:.3px;}
+.f-label.up{top:10px;transform:translateY(0);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#0057e7;}
+.f-field.err-state .f-label.up{color:#e53935;}
+.f-inp{position:absolute;bottom:6px;left:12px;right:10px;width:calc(100% - 22px);background:#f4f7ff;border:none;outline:none;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;color:#001b6e;padding:0;}
+.f-field:focus-within .f-inp{background:#eaf0ff;}
+.f-field.err-state .f-inp{background:#fff8f8;}
+.f-inp::placeholder{color:transparent;}
+.f-scan{position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#0057e7,#00c853);transition:width .35s ease;border-radius:0 0 14px 14px;}
+.f-field:focus-within .f-scan{width:100%;}
+.f-err{font-size:11px;font-weight:700;color:#e53935;margin-top:5px;padding-left:4px;display:flex;align-items:center;gap:4px;}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:10px;margin:20px 0 16px;}
+.divider .line{flex:1;height:1.5px;background:linear-gradient(to right,#eef2ff,#c8d8f8,#eef2ff);}
+.divider .txt{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:#7b9cda;text-transform:uppercase;white-space:nowrap;}
+
+/* PITCH + CHIPS */
+.pos-layout{display:grid;grid-template-columns:154px 1fr;gap:16px;align-items:start;}
+.pitch-svg{width:154px;height:212px;display:block;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,87,231,.18);}
+.chips{display:flex;flex-direction:column;gap:8px;}
+.chip{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:13px;border:2px solid #dde5f8;background:#f4f7ff;cursor:pointer;transition:all .2s;}
+.chip:hover{border-color:#7b9cda;background:#eef2ff;transform:translateX(3px);}
+.chip.on{border-color:#00c853;background:linear-gradient(135deg,#e8fff2,#d0ffe5);box-shadow:0 4px 14px rgba(0,200,83,.2);}
+.chip-ico{width:32px;height:32px;border-radius:9px;background:#dde5f8;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+.chip.on .chip-ico{background:linear-gradient(135deg,#00c853,#00a550);box-shadow:0 3px 10px rgba(0,200,83,.4);}
+.chip-ico svg{width:15px;height:15px;stroke:#7b9cda;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s;}
+.chip.on .chip-ico svg{stroke:#fff;}
+.chip-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#3a5fad;transition:color .2s;}
+.chip.on .chip-name{color:#007a30;}
+.chip-sub{font-size:11px;color:#9db5de;margin-top:1px;}
+.chip.on .chip-sub{color:#00a550;}
+.pos-hint{font-size:12px;font-weight:700;text-align:center;padding:7px;border-radius:8px;margin-top:6px;transition:all .2s;}
+.pos-hint.warn{color:#7b9cda;background:#f4f7ff;}
+.pos-hint.ok{color:#007a30;background:#e8fff2;border:1.5px solid #b3f5ce;}
+.f-err2{font-size:11px;font-weight:700;color:#e53935;margin-top:8px;padding-left:4px;}
+
+/* BUTTON */
+.btn-wrap{position:relative;margin-top:22px;}
+.btn-sub{width:100%;padding:0;background:transparent;border:none;cursor:pointer;font-family:'Rajdhani',sans-serif;position:relative;}
+.btn-sub:disabled{cursor:not-allowed;opacity:.75;}
+.btn-glow{position:absolute;inset:-4px;border-radius:18px;background:linear-gradient(90deg,#0057e7,#00c853,#00b0ff,#0057e7);background-size:200% 100%;animation:glowSpin 3s linear infinite;opacity:.5;filter:blur(8px);z-index:0;transition:opacity .2s;}
+.btn-sub:hover:not(:disabled) .btn-glow{opacity:.9;filter:blur(12px);}
+@keyframes glowSpin{0%{background-position:0%;}100%{background-position:200%;}}
+.btn-body{position:relative;z-index:1;width:100%;padding:16px 20px;border-radius:14px;background:#0044cc;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .2s,box-shadow .2s;}
+.btn-sub:hover:not(:disabled) .btn-body{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,87,231,.55);}
+.btn-sub:active:not(:disabled) .btn-body{transform:translateY(0);}
+.btn-wave{position:absolute;bottom:-24px;left:-10%;width:120%;height:60px;background:rgba(0,200,83,.18);border-radius:45%;animation:waveSway 3s ease-in-out infinite;}
+.btn-wave2{position:absolute;bottom:-20px;left:-10%;width:120%;height:50px;background:rgba(0,176,255,.12);border-radius:45%;animation:waveSway 2.4s ease-in-out infinite reverse;animation-delay:-.8s;}
+@keyframes waveSway{0%,100%{transform:translateX(-5%) rotate(1deg);}50%{transform:translateX(5%) rotate(-1deg);}}
+.btn-shimmer{position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.25),transparent);animation:shimmerRun 2.5s ease-in-out infinite;}
+@keyframes shimmerRun{0%{left:-120%;}60%,100%{left:150%;}}
+.btn-label{font-size:21px;font-weight:700;letter-spacing:2px;color:#fff;position:relative;z-index:1;}
+.btn-icon{position:relative;z-index:1;display:flex;align-items:center;transition:transform .25s;}
+.btn-sub:hover:not(:disabled) .btn-icon{transform:translateX(5px);}
+.btn-particle{position:absolute;width:4px;height:4px;border-radius:50%;animation:partFloat 2s ease-in-out infinite;}
+@keyframes partFloat{0%,100%{transform:translateY(0);opacity:.6;}50%{transform:translateY(-12px);opacity:1;}}
+/* spinner de carga en botón */
+.btn-spinner{display:none;width:20px;height:20px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;position:relative;z-index:1;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.btn-sub.loading .btn-spinner{display:block;}
+.btn-sub.loading .btn-label,.btn-sub.loading .btn-icon{display:none;}
+
+/* TOAST */
+.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-90px);background:linear-gradient(135deg,#001b6e,#003fa5);border:1.5px solid #00c853;border-radius:50px;padding:11px 24px;display:flex;align-items:center;gap:10px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;color:#fff;z-index:60;transition:transform .45s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.35);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.error{border-color:#e53935;}
+
+/* PANEL */
+.overlay{position:absolute;inset:0;z-index:50;display:flex;justify-content:flex-end;pointer-events:none;opacity:0;transition:opacity .3s;}
+.overlay.open{pointer-events:all;opacity:1;}
+.ov-bg{position:absolute;inset:0;background:rgba(0,10,50,.6);backdrop-filter:blur(4px);cursor:pointer;}
+.panel{position:relative;width:min(380px,94%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);max-height:100%;overflow-y:auto;box-shadow:-16px 0 50px rgba(0,0,0,.3);}
+.overlay.open .panel{transform:translateX(0);}
+.panel-top{background:linear-gradient(135deg,#001b6e,#0038b8);padding:22px 22px 18px;position:sticky;top:0;z-index:1;flex-shrink:0;}
+.panel-accent{height:4px;background:linear-gradient(90deg,#00c853,#0057e7,#00b0ff);background-size:200% 100%;animation:accentFlow 2s linear infinite;margin:-22px -22px 16px;}
+.panel-eye{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;color:rgba(0,230,118,.7);text-transform:uppercase;margin-bottom:4px;}
+.panel-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;letter-spacing:1px;}
+.panel-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.panel-close:hover{background:rgba(255,255,255,.25);}
+.panel-body{padding:16px 20px;flex:1;}
+/* loading panel */
+.panel-loading{text-align:center;padding:40px 20px;color:#9db5de;}
+.panel-spinner{width:36px;height:36px;border:3px solid #dde5f8;border-top-color:#0057e7;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px;}
+.empty{text-align:center;padding:48px 20px;color:#9db5de;}
+.empty-ico{font-size:44px;display:block;margin-bottom:14px;animation:bounce 2s ease-in-out infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.p-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:14px;background:#f4f7ff;border:1.5px solid #dde5f8;margin-bottom:10px;animation:pIn .35s ease;}
+@keyframes pIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+.p-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0057e7,#0044cc);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:16px;color:#fff;flex-shrink:0;box-shadow:0 4px 12px rgba(0,87,231,.3);}
+.p-info{flex:1;min-width:0;}
+.p-name{font-weight:800;font-size:14px;color:#001b6e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p-email{font-size:12px;color:#7b9cda;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p-tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;}
+.p-tag{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;background:linear-gradient(135deg,#e8fff2,#d0ffe5);border:1px solid #9de8ba;color:#007a30;padding:3px 9px;border-radius:20px;}
+.p-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#ccd8f5;flex-shrink:0;}
+.p-date{font-size:10px;color:#b5c5e8;margin-top:3px;}
+
+.cf{position:fixed;top:-10px;pointer-events:none;z-index:99;animation:cfF linear forwards;}
+@keyframes cfF{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(600deg);opacity:0;}}
+.spacer{height:40px;flex-shrink:0;z-index:2;}
+
+/* ── BARRA DE CARGA INICIAL ── */
+.init-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:linear-gradient(90deg,#0057e7,#00c853,#00b0ff);background-size:200% 100%;animation:accentFlow 1.2s linear infinite;}
+.init-bar.done{display:none;}
+
+/* ── STATUS CHIP EN CARD HEAD ── */
+.db-status{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:20px;margin-left:8px;transition:all .3s;}
+.db-status.loading{background:#fff3cd;color:#856404;border:1px solid #ffc107;}
+.db-status.ok{background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;}
+.db-status.error{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}
+.db-dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:dbPulse 1s ease-in-out infinite;}
+.db-status.ok .db-dot,.db-status.error .db-dot{animation:none;}
+@keyframes dbPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* ── FORM LOCK OVERLAY (carga inicial) ── */
+.form-lock{position:absolute;inset:0;background:rgba(255,255,255,.6);z-index:10;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;backdrop-filter:blur(2px);}
+.form-lock.hidden{display:none;}
+.form-lock-spinner{width:32px;height:32px;border:3px solid #dde5f8;border-top-color:#0057e7;border-radius:50%;animation:spin .7s linear infinite;}
+.form-lock-txt{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:#3a5fad;letter-spacing:1px;}
+
+/* ── PANEL REFRESH ── */
+.panel-refresh{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:5px 12px;color:#fff;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:10px;}
+.panel-refresh:hover{background:rgba(0,200,83,.25);border-color:#00c853;}
+.panel-refresh.spinning svg{animation:spin .7s linear infinite;}
+</style>
+</head>
+<body>
+
+<!-- ─── BANNER DE CONFIGURACIÓN ─────────────────────────────── -->
+<!-- BARRA DE CARGA INICIAL -->
+<div class="init-bar done" id="init-bar"></div>
+
+<div class="config-banner" id="config-banner">
+  ⚠️ &nbsp;Falta configurar la URL de Google Sheets.
+  Abre el archivo HTML y reemplaza <code style="background:rgba(0,0,0,.2);padding:1px 6px;border-radius:4px;">PEGA_TU_URL_AQUI</code>
+  con tu URL de Apps Script.
+</div>
+
+<div class="page" id="page">
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+<div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(0,200,83,.1),transparent 70%);top:-80px;left:-100px;animation-duration:7s;"></div>
+<div class="orb" style="width:300px;height:300px;background:radial-gradient(circle,rgba(0,150,255,.1),transparent 70%);bottom:0;right:-60px;animation-duration:9s;animation-delay:-3s;"></div>
+<div id="balls-wrap"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toast-ico">🏆</span> <span id="toast-msg">¡Jugador inscrito al torneo!</span></div>
+
+<!-- PANEL -->
+<div class="overlay" id="overlay">
+  <div class="ov-bg" onclick="closePanel()"></div>
+  <div class="panel">
+    <div class="panel-top">
+      <div class="panel-accent"></div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+      <div class="panel-eye">Convocatoria Oficial · Google Sheets</div>
+      <div class="panel-title">Inscritos</div>
+      <button class="panel-refresh" id="panel-refresh-btn" onclick="refreshPanel()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Actualizar
+      </button>
+    </div>
+    <div class="panel-body" id="panel-body">
+      <div class="panel-loading" id="panel-loading">
+        <div class="panel-spinner"></div>
+        <p style="font-size:13px;font-weight:600;">Cargando desde Google Sheets…</p>
+      </div>
+      <div class="empty" id="empty-state" style="display:none">
+        <span class="empty-ico">⚽</span>
+        <p style="font-size:14px;font-weight:600;line-height:1.7">Sin jugadores aún.<br/>¡Sé el primero en inscribirte!</p>
+      </div>
+      <div id="players-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">
+    <div class="logo-ball">⚽</div>
+    <div class="logo-name">WORLD <span>CUP</span> 2026</div>
+  </div>
+  <button class="panel-btn" onclick="openPanel()">
+    <div class="btn-dot"></div>
+    Ver inscritos <span class="cnt-badge" id="cnt">0</span>
+  </button>
+</header>
+
+<!-- FLAGS MARQUEE -->
+<div class="flags-bar">
+  <div class="flags-track" id="ft1"></div>
+  <div class="flags-track" id="ft2" aria-hidden="true"></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">⚽ FIFA · Torneo Oficial · 2026</div>
+  <h1 class="hero-title">Inscripción<em>de Jugadores</em></h1>
+  <p class="hero-sub">Regístrate · Compite · Sé leyenda</p>
+</div>
+
+<!-- CARD -->
+<div class="card-wrap">
+  <div class="card-glow"></div>
+  <div class="corner tl"><svg viewBox="0 0 44 44"><path d="M2 22 L2 2 L22 2" fill="none" stroke="#00c853" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="2" r="3" fill="#00c853"/><path d="M2 32 L2 44" fill="none" stroke="rgba(0,200,83,.25)" stroke-width="1.5" stroke-linecap="round"/><path d="M32 2 L44 2" fill="none" stroke="rgba(0,200,83,.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="corner tr"><svg viewBox="0 0 44 44"><path d="M2 22 L2 2 L22 2" fill="none" stroke="#0057e7" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="2" r="3" fill="#0057e7"/><path d="M2 32 L2 44" fill="none" stroke="rgba(0,87,231,.25)" stroke-width="1.5" stroke-linecap="round"/><path d="M32 2 L44 2" fill="none" stroke="rgba(0,87,231,.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="corner bl"><svg viewBox="0 0 44 44"><path d="M2 22 L2 2 L22 2" fill="none" stroke="#0057e7" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="2" r="3" fill="#0057e7"/><path d="M2 32 L2 44" fill="none" stroke="rgba(0,87,231,.25)" stroke-width="1.5" stroke-linecap="round"/><path d="M32 2 L44 2" fill="none" stroke="rgba(0,87,231,.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="corner br"><svg viewBox="0 0 44 44"><path d="M2 22 L2 2 L22 2" fill="none" stroke="#00c853" stroke-width="2.5" stroke-linecap="round"/><circle cx="2" cy="2" r="3" fill="#00c853"/><path d="M2 32 L2 44" fill="none" stroke="rgba(0,200,83,.25)" stroke-width="1.5" stroke-linecap="round"/><path d="M32 2 L44 2" fill="none" stroke="rgba(0,200,83,.25)" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="streak left"></div>
+  <div class="streak right"></div>
+
+  <div class="card">
+    <div class="card-accent"></div>
+    <div class="card-inner" style="position:relative;">
+      <div class="card-head">
+        <div class="step-ring">1</div>
+        <div>
+          <div class="card-head-label">Registro de Jugador</div>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+            <div class="card-head-title">Completa tus datos</div>
+            <span class="db-status loading" id="db-status">
+              <span class="db-dot"></span><span id="db-status-txt">Sincronizando…</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM LOCK: visible mientras carga la BD -->
+      <div class="form-lock" id="form-lock">
+        <div class="form-lock-spinner"></div>
+        <div class="form-lock-txt">Verificando base de datos…</div>
+      </div>
+
+      <!-- NAME -->
+      <div class="f-group">
+        <div class="f-field" id="ff-name">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div class="f-label-wrap">
+            <div class="f-label" id="lbl-name">Nombre completo</div>
+            <input class="f-inp" id="inp-name" type="text" autocomplete="off" placeholder=" "/>
+          </div>
+          <div class="f-scan"></div>
+        </div>
+        <div class="f-err" id="err-name" style="display:none"></div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="f-group">
+        <div class="f-field" id="ff-email">
+          <div class="f-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="f-label-wrap">
+            <div class="f-label" id="lbl-email">Correo electrónico</div>
+            <input class="f-inp" id="inp-email" type="email" autocomplete="off" placeholder=" "/>
+          </div>
+          <div class="f-scan"></div>
+        </div>
+        <div class="f-err" id="err-email" style="display:none"></div>
+      </div>
+
+      <div class="divider"><div class="line"></div><div class="txt">Posición en campo — elige 2</div><div class="line"></div></div>
+
+      <div class="pos-layout">
+        <svg class="pitch-svg" viewBox="0 0 154 212" xmlns="http://www.w3.org/2000/svg">
+          <defs><filter id="glow2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <rect x="4" y="4" width="146" height="204" rx="8" fill="#1a6b35" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+          <rect x="5" y="5" width="144" height="27" fill="rgba(255,255,255,.04)" rx="5"/>
+          <rect x="5" y="60" width="144" height="27" fill="rgba(255,255,255,.04)"/>
+          <rect x="5" y="115" width="144" height="27" fill="rgba(255,255,255,.04)"/>
+          <rect x="5" y="170" width="144" height="27" fill="rgba(255,255,255,.04)"/>
+          <rect x="51" y="4" width="52" height="10" rx="3" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+          <rect x="51" y="198" width="52" height="10" rx="3" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+          <rect x="22" y="4" width="110" height="34" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/>
+          <rect x="22" y="174" width="110" height="34" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/>
+          <rect x="40" y="4" width="74" height="16" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+          <rect x="40" y="192" width="74" height="16" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+          <line x1="5" y1="106" x2="149" y2="106" stroke="rgba(255,255,255,.38)" stroke-width="1"/>
+          <circle cx="77" cy="106" r="22" fill="none" stroke="rgba(255,255,255,.33)" stroke-width="1"/>
+          <circle cx="77" cy="106" r="2.5" fill="rgba(255,255,255,.6)"/>
+          <circle cx="77" cy="32" r="2" fill="rgba(255,255,255,.5)"/>
+          <circle cx="77" cy="176" r="2" fill="rgba(255,255,255,.5)"/>
+          <line x1="5" y1="96" x2="149" y2="96" stroke="rgba(255,255,255,.32)" stroke-width="1" stroke-dasharray="5,4"/>
+          <line x1="5" y1="168" x2="149" y2="168" stroke="rgba(255,255,255,.32)" stroke-width="1" stroke-dasharray="5,4"/>
+          <g onclick="toggleZone('md')" style="cursor:pointer">
+            <rect id="zf-md" x="5" y="5" width="144" height="91" fill="#f0c14b" fill-opacity="0" rx="5" style="transition:fill-opacity .25s"/>
+            <text id="zt-md" x="77" y="56" text-anchor="middle" font-family="'Rajdhani',sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.6)" style="transition:fill .2s">MEDIO / DELANTERO</text>
+            <g id="pd-md" style="transform:scale(0);transform-origin:77px 30px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);"><circle cx="77" cy="30" r="14" fill="#f0c14b" filter="url(#glow2)"/><circle cx="77" cy="30" r="9" fill="#fff"/><text x="77" y="34" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="9" fill="#001b6e">MD</text></g>
+          </g>
+          <g onclick="toggleZone('df')" style="cursor:pointer">
+            <rect id="zf-df" x="5" y="96" width="144" height="72" fill="#00b0ff" fill-opacity="0" style="transition:fill-opacity .25s"/>
+            <text id="zt-df" x="77" y="136" text-anchor="middle" font-family="'Rajdhani',sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.6)" style="transition:fill .2s">DEFENSA</text>
+            <g id="pd-df" style="transform:scale(0);transform-origin:77px 128px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);"><circle cx="77" cy="128" r="14" fill="#00b0ff" filter="url(#glow2)"/><circle cx="77" cy="128" r="9" fill="#fff"/><text x="77" y="132" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="9" fill="#001b6e">DF</text></g>
+          </g>
+          <g onclick="toggleZone('pt')" style="cursor:pointer">
+            <rect id="zf-pt" x="5" y="168" width="144" height="38" fill="#00e676" fill-opacity="0" rx="5" style="transition:fill-opacity .25s"/>
+            <text id="zt-pt" x="77" y="190" text-anchor="middle" font-family="'Rajdhani',sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.6)" style="transition:fill .2s">PORTERO</text>
+            <g id="pd-pt" style="transform:scale(0);transform-origin:77px 183px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);"><circle cx="77" cy="183" r="14" fill="#00e676" filter="url(#glow2)"/><circle cx="77" cy="183" r="9" fill="#fff"/><text x="77" y="187" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="9" fill="#001b6e">PT</text></g>
+          </g>
+        </svg>
+        <div class="chips">
+          <div class="chip" id="chip-md" onclick="toggleZone('md')"><div class="chip-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v5l3 3"/><path d="M7 14l5-2 5 2"/><path d="M9 20l3-4 3 4"/></svg></div><div><div class="chip-name">Medio / Delantero</div><div class="chip-sub">Ataque · Mediocampo</div></div></div>
+          <div class="chip" id="chip-df" onclick="toggleZone('df')"><div class="chip-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="chip-name">Defensa</div><div class="chip-sub">Zaguero · Lateral</div></div></div>
+          <div class="chip" id="chip-pt" onclick="toggleZone('pt')"><div class="chip-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><div><div class="chip-name">Portero</div><div class="chip-sub">Guardameta</div></div></div>
+          <div class="pos-hint warn" id="pos-hint">0 / 2 seleccionadas</div>
+        </div>
+      </div>
+      <div class="f-err2" id="err-pos" style="display:none"></div>
+
+      <div class="btn-wrap">
+        <div class="btn-glow"></div>
+        <button class="btn-sub" id="btn-register" onclick="register()">
+          <div class="btn-body">
+            <div class="btn-wave"></div>
+            <div class="btn-wave2"></div>
+            <div class="btn-shimmer"></div>
+            <div class="btn-particle" style="left:12%;background:#00e676;animation-delay:0s;animation-duration:2.2s;"></div>
+            <div class="btn-particle" style="left:30%;background:#fff;animation-delay:-.6s;animation-duration:1.8s;"></div>
+            <div class="btn-particle" style="left:60%;background:#00b0ff;animation-delay:-.3s;animation-duration:2.5s;"></div>
+            <div class="btn-particle" style="left:80%;background:#00e676;animation-delay:-1s;animation-duration:2s;"></div>
+            <div class="btn-spinner"></div>
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+            <span class="btn-label">Inscribir al Torneo</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="spacer"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  ⚙️  CONFIGURACIÓN — REEMPLAZA CON TU URL DE APPS SCRIPT
+// ═══════════════════════════════════════════════════════
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxgs26se3Y8MqTP7fRyBF0500e56xTEIekEog-qi1Kcj3O4pTs5YT32IePEMDuHfuN5/exec';
+// ═══════════════════════════════════════════════════════
+
+const FLAGS = ["🇧🇷","🇦🇷","🇫🇷","🇩🇪","🇪🇸","🇵🇹","🇧🇪","🇳🇱","🇲🇽","🇺🇸","🇯🇵","🇰🇷","🇳🇬","🇬🇭","🇸🇳","🇲🇦","🇨🇷","🇺🇾","🇨🇭","🇵🇱","🇦🇺","🇪🇨","🇷🇸","🇺🇦","🇭🇷","🇩🇰","🇨🇲","🇨🇦","🇮🇷","🇹🇳","🇸🇦","🇶🇦"];
+const CONF        = ["#0057e7","#00c853","#f0c14b","#ffffff","#00b0ff","#003fa5"];
+const ZONE_LABELS = { md:"Medio / Delantero", df:"Defensa", pt:"Portero" };
+
+const players    = [];   // caché local — se llena al cargar la página
+const sel        = new Set();
+const sheetReady = SHEET_URL && !SHEET_URL.includes('PEGA_TU');
+
+// ── Banner de configuración ──────────────────────────────
+if (sheetReady) {
+  document.getElementById('config-banner').classList.add('hidden');
+  document.querySelector('.page').style.marginTop = '0';
+} else {
+  document.querySelector('.page').style.marginTop = '44px';
+}
+
+// ── Flags marquee ─────────────────────────────────────────
+const row = FLAGS.map(f => `<span style="display:inline-block;padding:0 2px">${f}</span>`).join('');
+document.getElementById('ft1').innerHTML = row;
+document.getElementById('ft2').innerHTML = row;
+
+// ── Floating balls ─────────────────────────────────────────
+[6,18,30,44,56,68,80,92].forEach((l,i) => {
+  const d = document.createElement('div'); d.className = 'fball'; d.textContent = '⚽';
+  d.style.cssText = `left:${l}%;font-size:${20+(i%3)*8}px;animation-duration:${12+i*2.5}s;animation-delay:${i*-2.2}s;`;
+  document.getElementById('balls-wrap').appendChild(d);
+});
+
+// ── Floating labels ─────────────────────────────────────────
+function handleLabel(inpId, lblId, ffId) {
+  const inp = document.getElementById(inpId);
+  const lbl = document.getElementById(lblId);
+  const ff  = document.getElementById(ffId);
+  const upd = () => lbl.classList.toggle('up', !!inp.value || document.activeElement === inp);
+  inp.addEventListener('focus', upd);
+  inp.addEventListener('blur',  upd);
+  inp.addEventListener('input', () => {
+    upd();
+    document.getElementById('err-' + inpId.replace('inp-','')).style.display = 'none';
+    ff.classList.remove('err-state');
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') register(); });
+}
+handleLabel('inp-name',  'lbl-name',  'ff-name');
+handleLabel('inp-email', 'lbl-email', 'ff-email');
+
+// ── Zona de posición ─────────────────────────────────────────
+function toggleZone(id) {
+  const zf = document.getElementById('zf-'+id), pd = document.getElementById('pd-'+id);
+  const zt = document.getElementById('zt-'+id), ch = document.getElementById('chip-'+id);
+  if (sel.has(id)) {
+    sel.delete(id); zf.style.fillOpacity='0'; pd.style.transform='scale(0)';
+    zt.style.fill='rgba(255,255,255,.6)'; ch.classList.remove('on');
+  } else {
+    if (sel.size >= 2) { flashPosErr('Solo puedes elegir 2 posiciones'); return; }
+    sel.add(id); zf.style.fillOpacity='.4'; pd.style.transform='scale(1)';
+    zt.style.fill='#fff'; ch.classList.add('on');
+    document.getElementById('err-pos').style.display = 'none';
+  }
+  const n = sel.size, ph = document.getElementById('pos-hint');
+  ph.textContent = `${n} / 2 seleccionadas`;
+  ph.className   = 'pos-hint ' + (n === 2 ? 'ok' : 'warn');
+}
+function flashPosErr(msg) {
+  const e = document.getElementById('err-pos');
+  e.textContent = '⚠ ' + msg; e.style.display = 'block';
+  setTimeout(() => e.style.display = 'none', 2500);
+}
+function showFErr(id, msg) {
+  const e = document.getElementById('err-' + id);
+  e.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#e53935" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> ${msg}`;
+  e.style.display = 'flex';
+  document.getElementById('ff-' + id).classList.add('err-state');
+}
+
+// ── Toast ─────────────────────────────────────────────────
+let toastTm;
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-ico').textContent = isError ? '❌' : '🏆';
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.toggle('error', isError); t.classList.add('show');
+  clearTimeout(toastTm); toastTm = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── Confetti ──────────────────────────────────────────────
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div'); p.className = 'cf';
+    const s = 5+Math.random()*8, c = CONF[Math.floor(Math.random()*CONF.length)];
+    p.style.cssText = `left:${Math.random()*100}%;background:${c};width:${s}px;height:${s}px;border-radius:${Math.random()>.5?'50%':'3px'};animation-duration:${1.7+Math.random()*1.5}s;animation-delay:${Math.random()*.7}s;`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 3800);
+  }
+}
+
+function initials(n) { return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+
+// ── Renderizar tarjeta de jugador ──────────────────────────
+function renderPlayer(p) {
+  const item = document.createElement('div'); item.className = 'p-item';
+  const tags  = (p.pos||[]).map(t=>`<span class="p-tag">${t}</span>`).join('');
+  const fecha = p.fecha ? `<div class="p-date">📅 ${p.fecha}</div>` : '';
+  item.innerHTML = `
+    <div class="p-av">${initials(p.name)}</div>
+    <div class="p-info">
+      <div class="p-name">${p.name}</div>
+      <div class="p-email">${p.email}</div>
+      <div class="p-tags">${tags}</div>${fecha}
+    </div>
+    <div class="p-num">#${String(p.number||'').padStart(2,'0')}</div>`;
+  return item;
+}
+
+// ─────────────────────────────────────────────────────────
+//  CARGA DESDE GOOGLE SHEETS (JSONP → Promise)
+//  Usada tanto al iniciar la página como al refrescar el panel
+// ─────────────────────────────────────────────────────────
+function fetchPlayersFromSheet() {
+  return new Promise(resolve => {
+    if (!sheetReady) { resolve([]); return; }
+
+    const cb = '__gs_' + Date.now();
+    const timer = setTimeout(() => {
+      if (window[cb]) { delete window[cb]; resolve([]); }
+    }, 12000);
+
+    window[cb] = data => {
+      clearTimeout(timer); delete window[cb];
+      resolve(data?.success && Array.isArray(data.players) ? data.players : []);
+    };
+
+    const s = document.createElement('script');
+    s.src    = `${SHEET_URL}?callback=${cb}&t=${Date.now()}`;
+    s.onerror = () => { clearTimeout(timer); delete window[cb]; resolve([]); };
+    document.head.appendChild(s);
+    setTimeout(() => s.remove?.(), 15000);
+  });
+}
+
+// Actualiza la caché local y el contador del header
+function applyPlayers(list) {
+  players.length = 0;
+  list.forEach(p => players.push(p));
+  document.getElementById('cnt').textContent = players.length;
+}
+
+// Renderiza la lista completa en el panel
+function renderPanelList() {
+  const list = document.getElementById('players-list');
+  list.innerHTML = '';
+  const empty = document.getElementById('empty-state');
+  if (players.length === 0) {
+    empty.style.display = 'block';
+  } else {
+    empty.style.display = 'none';
+    // mostrar del más reciente al más antiguo
+    [...players].reverse().forEach(p => list.appendChild(renderPlayer(p)));
+  }
+}
+
+// ─────────────────────────────────────────────────────────
+//  INIT — carga automática al abrir la página
+// ─────────────────────────────────────────────────────────
+async function initApp() {
+  if (!sheetReady) {
+    setDbStatus('error', 'Sin URL');
+    unlockForm();
+    return;
+  }
+
+  // Mostrar barra de carga
+  document.getElementById('init-bar').classList.remove('done');
+  setDbStatus('loading', 'Sincronizando…');
+
+  try {
+    const list = await fetchPlayersFromSheet();
+    applyPlayers(list);
+    setDbStatus('ok', `${players.length} inscritos`);
+  } catch (_) {
+    setDbStatus('error', 'Sin conexión');
+  }
+
+  // Ocultar barra y desbloquear formulario
+  document.getElementById('init-bar').classList.add('done');
+  unlockForm();
+}
+
+function setDbStatus(type, txt) {
+  const el = document.getElementById('db-status');
+  el.className = `db-status ${type}`;
+  document.getElementById('db-status-txt').textContent = txt;
+}
+
+function unlockForm() {
+  document.getElementById('form-lock').classList.add('hidden');
+}
+
+// ─────────────────────────────────────────────────────────
+//  PANEL
+// ─────────────────────────────────────────────────────────
+function openPanel() {
+  document.getElementById('overlay').classList.add('open');
+  // Usar datos ya cargados en caché — no re-fetchar
+  document.getElementById('panel-loading').style.display = 'none';
+  renderPanelList();
+}
+
+function closePanel() {
+  document.getElementById('overlay').classList.remove('open');
+}
+
+async function refreshPanel() {
+  const btn = document.getElementById('panel-refresh-btn');
+  btn.classList.add('spinning');
+  document.getElementById('panel-loading').style.display = 'block';
+  document.getElementById('players-list').innerHTML = '';
+  document.getElementById('empty-state').style.display = 'none';
+
+  const list = await fetchPlayersFromSheet();
+  applyPlayers(list);
+  setDbStatus('ok', `${players.length} inscritos`);
+
+  document.getElementById('panel-loading').style.display = 'none';
+  renderPanelList();
+  btn.classList.remove('spinning');
+}
+
+// ─────────────────────────────────────────────────────────
+//  ENVIAR A GOOGLE SHEETS — POST URLSearchParams + no-cors
+// ─────────────────────────────────────────────────────────
+async function sendToSheet(name, email, pos) {
+  if (!sheetReady) return;
+  const params = new URLSearchParams();
+  params.append('name',  name);
+  params.append('email', email);
+  params.append('pos1',  pos[0] || '');
+  params.append('pos2',  pos[1] || '');
+  await fetch(SHEET_URL, { method:'POST', mode:'no-cors', body:params });
+}
+
+// ─────────────────────────────────────────────────────────
+//  REGISTRO — valida, verifica email, guarda en Sheets
+// ─────────────────────────────────────────────────────────
+async function register() {
+  const name  = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  let ok = true;
+
+  if (!name)  { showFErr('name',  'El nombre es requerido'); ok = false; }
+
+  if (!email) {
+    showFErr('email', 'El correo es requerido'); ok = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showFErr('email', 'Formato de correo inválido'); ok = false;
+  } else if (players.some(p => p.email.toLowerCase() === email.toLowerCase())) {
+    // ✅ Verifica contra la caché cargada desde Google Sheets
+    showFErr('email', '¡Este correo ya está registrado!'); ok = false;
+  }
+
+  if (sel.size !== 2) { flashPosErr('Selecciona exactamente 2 posiciones'); ok = false; }
+  if (!ok) return;
+
+  const pos = [...sel].map(id => ZONE_LABELS[id]);
+  const btn = document.getElementById('btn-register');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try {
+    await sendToSheet(name, email, pos);
+
+    // Agregar a caché local
+    const player = { name, email, number: players.length + 1, pos, fecha: new Date().toLocaleString('es-MX') };
+    players.push(player);
+
+    // Limpiar formulario
+    ['name','email'].forEach(id => {
+      document.getElementById('inp-' + id).value = '';
+      document.getElementById('lbl-' + id).classList.remove('up');
+    });
+    [...sel].forEach(id => {
+      document.getElementById('zf-'+id).style.fillOpacity = '0';
+      document.getElementById('pd-'+id).style.transform   = 'scale(0)';
+      document.getElementById('zt-'+id).style.fill        = 'rgba(255,255,255,.6)';
+      document.getElementById('chip-'+id).classList.remove('on');
+    });
+    sel.clear();
+    const ph = document.getElementById('pos-hint');
+    ph.textContent = '0 / 2 seleccionadas'; ph.className = 'pos-hint warn';
+
+    // Actualizar UI
+    document.getElementById('cnt').textContent = players.length;
+    setDbStatus('ok', `${players.length} inscritos`);
+
+    // Agregar al panel si está abierto
+    const panelOpen = document.getElementById('overlay').classList.contains('open');
+    if (panelOpen) {
+      document.getElementById('empty-state').style.display = 'none';
+      document.getElementById('players-list').prepend(renderPlayer(player));
+    }
+
+    confetti();
+    showToast(sheetReady ? '¡Guardado en Google Sheets! ✓' : '¡Jugador inscrito!');
+
+  } catch (err) {
+    showToast('Error al guardar. Revisa tu conexión.', true);
+  } finally {
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+}
+
+// ── Arrancar la app cuando el DOM esté listo ──────────────
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
